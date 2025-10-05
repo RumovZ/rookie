@@ -1,5 +1,5 @@
 use crate::{browser::mozilla::get_default_profile, config::Browser};
-use eyre::{anyhow, bail, Context, Result};
+use eyre::{anyhow, bail, ContextCompat, Result};
 use std::{env, path::PathBuf};
 
 fn expand_glob_paths(path: PathBuf) -> Result<Vec<PathBuf>> {
@@ -33,7 +33,7 @@ pub fn find_chrome_based_paths(config: &Browser) -> Result<(PathBuf, PathBuf)> {
               .find(|p| p.exists())
               .unwrap_or_else(|| parent.join("Local State"))
               .canonicalize()
-              .context("canonicalize")?;
+              .with_context(|| "canonicalize")?;
             log::debug!(
               "Found chrome path {}, {}",
               db_path.display(),

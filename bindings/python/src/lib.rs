@@ -9,7 +9,7 @@ fn version() -> PyResult<String> {
 }
 
 #[pymodule]
-fn rookiepy(_py: Python, m: &PyModule) -> PyResult<()> {
+fn rookiepy(_py: Python, m: &Bound<'_, PyModule>) -> PyResult<()> {
   pyo3_log::init();
   m.add_function(wrap_pyfunction!(firefox, m)?)?;
   m.add_function(wrap_pyfunction!(zen, m)?)?;

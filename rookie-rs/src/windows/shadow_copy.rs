@@ -1,4 +1,4 @@
-use eyre::{bail, Context, Result};
+use eyre::{bail, ContextCompat as _, Result};
 use privilege::user::privileged;
 use rand::distributions::Alphanumeric;
 use rand::{thread_rng, Rng};
@@ -34,11 +34,13 @@ pub fn shadow_copy(src: PathBuf, dst: PathBuf) -> Result<()> {
   );
   rawcopy_rs_next::rawcopy(src.clone().to_str().unwrap(), dst.to_str().unwrap())
     .map_err(|err| eyre::eyre!(Box::new(err)))
-    .context(format!(
-      "Can't shadow copy from {} to {}",
-      src.display(),
-      dst.display(),
-    ))?;
+    .with_context(|| {
+      format!(
+        "Can't shadow copy from {} to {}",
+        src.display(),
+        dst.display(),
+      )
+    })?;
 
   Ok(())
 }

@@ -6,9 +6,7 @@ build-backend = "maturin"
 name = "rookiepy"
 description = "Load cookies from any browser on any platform"
 license = "MIT"
-authors = [
-    {name = "thewh1teagle"},
-]
+authors = [{ name = "thewh1teagle" }]
 
 requires-python = ">=3.7"
 classifiers = [
@@ -32,3 +30,5 @@ Issues = "https://github.com/thewh1teagle/rookie/issues"
 
 [tool.maturin]
 features = ["pyo3/extension-module"]
+bindings = "pyo3"
+abi3 = true
